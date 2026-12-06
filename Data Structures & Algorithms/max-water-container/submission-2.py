@@ -1,0 +1,32 @@
+class Solution:
+    def maxArea(self, heights: List[int]) -> int:
+        l, r = 0, len(heights) - 1
+        max_area = 0
+
+        while l <= r:
+            width = r - l
+            height = min(heights[l], heights[r])
+
+            max_area = max(width*height, max_area)
+            if heights[l] < heights[r]:
+                l += 1
+            else:
+                r -= 1
+
+        return max_area
+
+    
+# brute: check all n^2 / 1
+# otimal: 2 pointer n / 1
+
+# l, r 
+# max_area = 0
+
+# while l <= r
+    # width = r - l 
+    # height = max(heights[l], heights[r])
+
+    # max_area = max(width * height, max_area)
+    # if l_val < r_val --> l --> right 
+    # else right <--
+# return max_area
